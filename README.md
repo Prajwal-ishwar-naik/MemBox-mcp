@@ -1,14 +1,13 @@
 # membox-mcp
 
 [![PyPI version](https://img.shields.io/pypi/v/membox-mcp.svg)](https://pypi.org/project/membox-mcp/)
-[![Python](https://img.shields.io/pypi/pyversions/membox-mcp.svg)](https://pypi.org/project/membox-mcp/)
 
 `membox-mcp` is a local 5-tier memory layer (Cache, STM, Factual, Episodic, Temporal Semantic Graph) built on SQLite with zero external services. It runs as both an MCP server and a Python SDK.
 
 ## Quick Install (Python SDK)
 
 ```bash
-pip install git+https://github.com/Prajwal-ishwar-naik/MemBox-mcp.git
+pip install membox-mcp
 ```
 
 ## Python SDK Usage
@@ -57,7 +56,7 @@ async def main():
         # Cache a response in Tier 0
         await mem.cache_lookup_or_store(
             query="How do I install membox-mcp?",
-            response="Run: pip install git+https://github.com/Prajwal-ishwar-naik/MemBox-mcp.git",
+            response="Run: pip install membox-mcp",
             user_id="prajwal",
         )
 
@@ -75,11 +74,7 @@ asyncio.run(main())
   "mcpServers": {
     "membox": {
       "command": "uvx",
-      "args": [
-        "--from",
-        "git+https://github.com/Prajwal-ishwar-naik/MemBox-mcp.git",
-        "membox-mcp"
-      ]
+      "args": ["membox-mcp"]
     }
   }
 }
