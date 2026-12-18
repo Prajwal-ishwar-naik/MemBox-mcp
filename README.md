@@ -1,5 +1,8 @@
 # membox-mcp
 
+[![PyPI version](https://img.shields.io/pypi/v/membox-mcp.svg)](https://pypi.org/project/membox-mcp/)
+[![Python](https://img.shields.io/pypi/pyversions/membox-mcp.svg)](https://pypi.org/project/membox-mcp/)
+
 `membox-mcp` is a local 5-tier memory layer (Cache, STM, Factual, Episodic, Temporal Semantic Graph) built on SQLite with zero external services. It runs as both an MCP server and a Python SDK.
 
 ## Quick Install (Python SDK)
