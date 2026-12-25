@@ -2,13 +2,44 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/membox-mcp.svg)](https://pypi.org/project/membox-mcp/)
 
+**Requirements:** Python 3.10+
+
 `membox-mcp` is a local 5-tier memory layer (Cache, STM, Factual, Episodic, Temporal Semantic Graph) built on SQLite with zero external services. It runs as both an MCP server and a Python SDK.
 
-## Quick Install (Python SDK)
+## Installation
 
-```bash
-pip install membox-mcp
-```
+> **Package vs. import name:** Install `membox-mcp` from PyPI (not `membox`), then import it in Python with `from membox import MemBox`.
+
+### Choose your install method
+
+- **Running directly as an MCP server (recommended):**
+  ```bash
+  uvx membox-mcp
+  ```
+  Zero install and no virtual environment needed. `uvx` handles Python and all dependencies automatically across macOS, Linux, and Windows.
+
+- **Using the Python SDK inside an active `venv` or `conda` environment:**
+  ```bash
+  pip install membox-mcp
+  ```
+
+- **Installing on macOS/Linux outside a virtual environment (when `pip` is not on `PATH`):**
+  ```bash
+  python3 -m pip install membox-mcp
+  ```
+
+- **Homebrew Python (`externally-managed-environment`) or system Python older than 3.10:**
+  ```bash
+  uv venv --python 3.10 && source .venv/bin/activate && uv pip install membox-mcp
+  ```
+
+### Troubleshooting
+
+| Error | Fix |
+| --- | --- |
+| `zsh: command not found: pip` | `python3 -m pip install membox-mcp` |
+| `ERROR: externally-managed-environment` | `uv venv --python 3.10 && source .venv/bin/activate && uv pip install membox-mcp` |
+| `requires a different Python` | `uv venv --python 3.10 && source .venv/bin/activate && uv pip install membox-mcp` |
 
 ## Python SDK Usage
 
@@ -91,8 +122,4 @@ asyncio.run(main())
 
 ## macOS Python Note
 
-Official python.org Python 3.14 builds disable `sqlite3.Connection.enable_load_extension`, which `sqlite-vec` requires. On macOS, use Homebrew Python or create your environment with:
-
-```bash
-uv venv --python 3.12
-```
+Official python.org Python 3.14 builds disable `sqlite3.Connection.enable_load_extension`, which `sqlite-vec` requires. On macOS, use Homebrew Python or the `uv venv --python 3.10` setup above.
