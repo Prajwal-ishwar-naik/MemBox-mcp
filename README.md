@@ -45,6 +45,8 @@ Or run it directly from your terminal anytime to test:
 uvx membox-mcp
 ```
 
+*(It will wait silently over stdio with no errors—press `Ctrl+C` to exit.)*
+
 `uvx` downloads and runs `membox-mcp` in an isolated environment automatically—no `venv` or manual `pip` needed.
 
 ---
