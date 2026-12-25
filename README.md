@@ -168,6 +168,8 @@ asyncio.run(main())
 
 Use this if your chatbot already speaks MCP and you want to call `membox-mcp` over `stdio` without importing `MemBox`.
 
+> **Which should I choose?** For normal FastAPI/Flask/Django chatbots, using the Python SDK (`from membox import MemBox`) is usually simpler and faster. Use the `stdio_client` + `uvx membox-mcp` snippet below only if your backend speaks MCP and you do **not** want to import `MemBox` directly.
+
 ```python
 import asyncio
 from mcp import ClientSession, StdioServerParameters
