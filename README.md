@@ -2,69 +2,102 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/membox-mcp.svg)](https://pypi.org/project/membox-mcp/)
 
-**Requirements:** Python 3.10+
+A local 5-tier memory layer (Cache, STM, Factual, Episodic, Temporal Semantic Graph) built on SQLite with zero external services.
 
-`membox-mcp` is a local 5-tier memory layer (Cache, STM, Factual, Episodic, Temporal Semantic Graph) built on SQLite with zero external services.
-
+- **Requires:** Python 3.10+
 - **PyPI package name:** `membox-mcp` (not `membox`)
 - **Python import name:** `from membox import MemBox`
-- **Two ways to use it:**
-  - **MCP Server (`uvx membox-mcp`):** For AI IDEs (Antigravity, Cursor, Claude Desktop) and MCP clients over `stdio`. No `pip install` or `from membox import MemBox` needed.
-  - **Python SDK (`python -m pip install membox-mcp`):** For custom chatbots/backends (FastAPI, Flask, Django, scripts). No `uvx` or `mcp.json` needed.
 
-## Step 1: Check your setup
+Pick the section that matches what you are doing:
 
-macOS / Linux:
+---
+
+## 1. Using with AI IDEs (Antigravity, Cursor, Claude Desktop)
+
+Use this if you just want your AI IDE to remember things across chats. **You do NOT need `pip install` or `from membox import MemBox`.**
+
+### Prerequisite: Make sure `uv` is installed
+
+`uvx` comes bundled with `uv`. Check if you already have it:
+- **macOS / Linux:** `which uvx`
+- **Windows (PowerShell):** `where uvx`
+
+If it prints nothing, install `uv` once:
+- **macOS / Linux:** `curl -LsSf https://astral.sh/uv/install.sh | sh`
+- **Windows (PowerShell):** `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+
+### Add to your `mcp_config.json` / `mcp.json`
+
+```json
+{
+  "mcpServers": {
+    "membox": {
+      "command": "uvx",
+      "args": ["membox-mcp"]
+    }
+  }
+}
+```
+
+Or run it directly from your terminal anytime to test:
 
 ```bash
-python3 --version && which uv || echo "uv not installed"
+uvx membox-mcp
 ```
 
-Windows (PowerShell):
+`uvx` downloads and runs `membox-mcp` in an isolated environment automatically—no `venv` or manual `pip` needed.
 
-```powershell
-py --version; where uv
-```
+---
 
-## Step 2: Pick the exact command for your situation
+## 2. Building a Custom Chatbot (Python SDK)
 
-| Situation | Command | Notes |
-| --- | --- | --- |
-| AI IDE / MCP Client (macOS, Linux, Windows — works inside or outside a `venv`) | `uvx membox-mcp` | Runs in an isolated environment automatically. No `pip install` or `from membox import MemBox` needed. |
-| Custom Chatbot inside an active `venv` / `conda` (recommended) | `python -m pip install membox-mcp` | Best for FastAPI / Flask / Django / scripts. Import with `from membox import MemBox`. |
-| Custom Chatbot outside a `venv` on macOS / Linux (`pip` not found) | `python3 -m pip install membox-mcp` | Global install. If you hit `externally-managed-environment`, use a `venv`. |
-| Custom Chatbot outside a `venv` on Windows (`pip` not recognized) | `py -m pip install membox-mcp` | Global install on Windows. |
-| Homebrew Python (`externally-managed-environment`) or Python < 3.10 | `uv venv --python 3.10 && source .venv/bin/activate && uv pip install membox-mcp` | On Windows activate with `.venv\Scripts\activate`. |
+Use this if you are importing `MemBox` in FastAPI, Flask, Django, or a Python script. **You do NOT need `uvx` or `mcp.json`.**
 
-## Option A: Custom Chatbot (Python SDK — No `uvx` needed)
+### Step 1: Create and activate a virtual environment
 
-### Step 1: Create and activate `.venv`
+Keeps dependencies isolated and avoids macOS/Linux system-Python errors (`externally-managed-environment`).
 
-macOS / Linux:
+- **macOS / Linux:**
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate
+  ```
+- **Windows (PowerShell / CMD):**
+  ```powershell
+  py -m venv .venv
+  .venv\Scripts\activate
+  ```
+- **If your system Python is older than 3.10 (or Homebrew blocks `pip`):**
+  ```bash
+  uv venv --python 3.10
+  source .venv/bin/activate   # Windows: .venv\Scripts\activate
+  ```
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
+### Step 2: Install `membox-mcp`
 
-Windows (PowerShell / CMD):
+- **Inside an active `venv` / `conda` (recommended):**
+  ```bash
+  python -m pip install membox-mcp
+  ```
+  Uses the active virtual environment's `pip` directly.
 
-```powershell
-py -m venv .venv
-.venv\Scripts\activate
-```
+- **If you created the `venv` with `uv`:**
+  ```bash
+  uv pip install membox-mcp
+  ```
+  Faster drop-in `pip` replacement inside a `uv` environment.
 
-### Step 2: Install inside `.venv`
+- **Outside a `venv` on macOS / Linux (`pip` not found):**
+  ```bash
+  python3 -m pip install membox-mcp
+  ```
+  Avoids `zsh: command not found: pip` by calling `pip` through `python3`.
 
-```bash
-python -m pip install membox-mcp
-```
-
-Or if using `uv`:
-
-```bash
-uv pip install membox-mcp
-```
+- **Outside a `venv` on Windows (`pip` not recognized):**
+  ```powershell
+  py -m pip install membox-mcp
+  ```
+  Uses the Windows Python launcher when `pip` is not on `PATH`.
 
 ### Step 3: Verify installation
 
@@ -129,24 +162,11 @@ async def main():
 asyncio.run(main())
 ```
 
-## Option B: MCP Server (AI IDEs & MCP Clients — No `from membox import MemBox` needed)
+---
 
-### AI IDEs (`mcp_config.json` / `mcp.json`)
+## 3. Connecting Over MCP in Python (Optional)
 
-```json
-{
-  "mcpServers": {
-    "membox": {
-      "command": "uvx",
-      "args": ["membox-mcp"]
-    }
-  }
-}
-```
-
-### Custom Python MCP Client (`stdio_client`)
-
-If your chatbot already speaks MCP, connect over `stdio` without importing `MemBox`:
+Use this if your chatbot already speaks MCP and you want to call `membox-mcp` over `stdio` without importing `MemBox`.
 
 ```python
 import asyncio
@@ -174,7 +194,9 @@ async def main():
 asyncio.run(main())
 ```
 
-### Available MCP Tools
+---
+
+## Available MCP Tools
 
 - `remember` — Store a memory in `stm`, `factual`, `episodic`, or `semantic` (`subject`, `relation`, `obj` triple).
 - `recall` — Query across all 5 tiers (checks Tier 0 semantic cache first, then STM, Factual, Episodic FTS5+vector, and Semantic triples).
@@ -183,13 +205,13 @@ asyncio.run(main())
 - `stats` — Return memory counts per tier and SQLite database size for a `user_id`.
 - `timeline` — Inspect active and historical semantic knowledge graph triples for an entity.
 
-## Troubleshooting (Common Errors & Exact Fixes)
+---
 
-| Error | Fix |
-| --- | --- |
-| `zsh: command not found: pip` | Use `python3 -m pip install membox-mcp` (or `python -m pip install membox-mcp` inside a `venv`). |
-| `ERROR: externally-managed-environment` | Create/activate a `venv`, or use `uv pip install membox-mcp`. |
-| `requires a different Python` | Upgrade to Python 3.10+, or use `uv venv --python 3.10` / `uvx membox-mcp`. |
-| `No matching distribution found for membox` | Install `membox-mcp`, not `membox`. |
-| `No solution found` / newly published version not found by `uvx` | Run `uvx --refresh membox-mcp` or `uv cache clean membox-mcp`. |
-| macOS Python 3.14 `enable_load_extension` error | Official python.org Python 3.14 builds disable `sqlite3.Connection.enable_load_extension` required by `sqlite-vec`; use Homebrew Python or `uv venv --python 3.10`. |
+## Troubleshooting
+
+- **`zsh: command not found: pip`** — Run `python3 -m pip install membox-mcp` (or `python -m pip install membox-mcp` inside a `venv`).
+- **`ERROR: externally-managed-environment`** — Create and activate a `.venv` first, or use `uv pip install membox-mcp`.
+- **`requires a different Python`** — Upgrade to Python 3.10+, or use `uv venv --python 3.10` / `uvx membox-mcp`.
+- **`No matching distribution found for membox`** — Install `membox-mcp`, not `membox`.
+- **`No solution found` / `uvx` doesn't see the latest version** — Run `uvx --refresh membox-mcp` or `uv cache clean membox-mcp`.
+- **macOS Python 3.14 `enable_load_extension` error** — Official python.org Python 3.14 builds disable `sqlite3.Connection.enable_load_extension` required by `sqlite-vec`. Use Homebrew Python or `uv venv --python 3.10`.
