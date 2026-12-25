@@ -10,7 +10,7 @@
 
 ### Choose your command based on your situation
 
-- **Want to run it directly as an MCP server (recommended, works both inside and outside a `venv`):**
+- **Want to run it directly as an MCP server (recommended — works both inside and outside a `venv` on macOS, Linux, and Windows):**
   ```bash
   uvx membox-mcp
   ```
@@ -48,6 +48,7 @@
 | `ERROR: externally-managed-environment` | Activate a virtual environment or run `uv pip install membox-mcp`. |
 | `requires a different Python` | Upgrade to Python 3.10+, or use `uvx membox-mcp`. |
 | `No matching distribution found for membox` | Install `membox-mcp`, not `membox`. |
+| `No solution found` / newly published version not found by `uvx` | Run `uvx --refresh membox-mcp` (or `uv cache clean membox-mcp`). |
 
 ## Python SDK Usage
 
