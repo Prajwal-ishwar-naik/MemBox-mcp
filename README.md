@@ -8,38 +8,46 @@
 
 ## Installation
 
-> **Package vs. import name:** Install `membox-mcp` from PyPI (not `membox`), then import it in Python with `from membox import MemBox`.
+### Choose your command based on your situation
 
-### Choose your install method
-
-- **Running directly as an MCP server (recommended):**
+- **Want to run it directly as an MCP server (recommended, works both inside and outside a `venv`):**
   ```bash
   uvx membox-mcp
   ```
-  Zero install and no virtual environment needed. `uvx` handles Python and all dependencies automatically across macOS, Linux, and Windows.
+  `uvx` runs it in an isolated environment automatically without touching your active `venv` or needing manual `pip` setup.
 
-- **Using the Python SDK inside an active `venv` or `conda` environment:**
+- **Want to import it in Python (`from membox import MemBox`) inside an already active `venv` / `conda`:**
   ```bash
   pip install membox-mcp
   ```
 
-- **Installing on macOS/Linux outside a virtual environment (when `pip` is not on `PATH`):**
+- **On macOS / Linux outside a `venv` when `pip` gives `command not found`:**
   ```bash
   python3 -m pip install membox-mcp
   ```
 
-- **Homebrew Python (`externally-managed-environment`) or system Python older than 3.10:**
+- **On Windows outside a `venv` when `pip` isn't recognized:**
   ```bash
-  uv venv --python 3.10 && source .venv/bin/activate && uv pip install membox-mcp
+  py -m pip install membox-mcp
   ```
+
+- **Hit `externally-managed-environment` (Homebrew Python) or your system Python is older than 3.10:**
+  ```bash
+  uv venv --python 3.10
+  source .venv/bin/activate   # Windows: .venv\Scripts\activate
+  uv pip install membox-mcp
+  ```
+
+> The PyPI package name is `membox-mcp` (not `membox`). In Python code, import it as `from membox import MemBox`.
 
 ### Troubleshooting
 
 | Error | Fix |
 | --- | --- |
-| `zsh: command not found: pip` | `python3 -m pip install membox-mcp` |
-| `ERROR: externally-managed-environment` | `uv venv --python 3.10 && source .venv/bin/activate && uv pip install membox-mcp` |
-| `requires a different Python` | `uv venv --python 3.10 && source .venv/bin/activate && uv pip install membox-mcp` |
+| `zsh: command not found: pip` | Use `python3 -m pip install membox-mcp` (or `uvx membox-mcp` for MCP server usage). |
+| `ERROR: externally-managed-environment` | Activate a virtual environment or run `uv pip install membox-mcp`. |
+| `requires a different Python` | Upgrade to Python 3.10+, or use `uvx membox-mcp`. |
+| `No matching distribution found for membox` | Install `membox-mcp`, not `membox`. |
 
 ## Python SDK Usage
 
