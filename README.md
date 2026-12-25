@@ -97,7 +97,7 @@ Keeps dependencies isolated and avoids macOS/Linux system-Python errors (`extern
   ```powershell
   py -m pip install membox-mcp
   ```
-  Uses the Windows Python launcher when `pip` is not on `PATH`.
+  On Windows outside a `.venv`, `pip install membox-mcp` only works if "Add Python to PATH" was checked during Python installation. Using `py -m pip install membox-mcp` works either way.
 
 ### Step 3: Verify installation
 
