@@ -4,6 +4,8 @@
 
 A local 5-tier memory layer (Cache, STM, Factual, Episodic, Temporal Semantic Graph) built on SQLite with zero external services.
 
+![MemBox Chat recalling persistent memories across turns](memory-maintained.png)
+
 - **Requires:** Python 3.10+
 - **PyPI package name:** `membox-mcp` (not `membox`)
 - **Python import name:** `from membox import MemBox`
