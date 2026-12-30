@@ -893,6 +893,7 @@ source = { editable = "." }
 dependencies = [
     { name = "fastembed" },
     { name = "fastmcp" },
+    { name = "mcp" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "sqlite-vec" },
@@ -902,6 +903,7 @@ dependencies = [
 requires-dist = [
     { name = "fastembed", specifier = ">=0.4.2" },
     { name = "fastmcp", specifier = ">=4.2.10" },
+    { name = "mcp", specifier = ">=1.0.0" },
     { name = "numpy", specifier = ">=1.26.0" },
     { name = "sqlite-vec", specifier = ">=0.1.9" },
 ]
